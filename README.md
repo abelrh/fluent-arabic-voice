@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ---
 title: المساعد الصوتي
 emoji: 🎙️
@@ -247,3 +248,6 @@ edge-tts --list-voices
   الأساسية (`bind_tools` + `invoke`) بدل الـ high-level APIs الجديدة،
   لأنها بتتغير بسرعة بين نسخ LangChain وبتكسر الكود من غير سابق إنذار.
   الطريقة الحالية أبسط وأثبت على المدى الطويل.
+=======
+# fluent-arabic-voice
+>>>>>>> 82d1a79d14402e779e49238ecaafa3187c9c1ead
