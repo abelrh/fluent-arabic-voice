@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>المساعد الصوتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+
+<!-- خرائط الاستيراد بتاعة Three.js و three-vrm، محمّلة من jsDelivr وقت فتح
+     الصفحة في متصفح المستخدم (مش وقت تشغيل السيرفر)، فمحتاجة إنترنت
+     شغال عند المستخدم عشان تحمّل. لو النت وقع، هيظهر خطأ واضح تحت
+     الأفتار بدل ما "يعلّق". -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="scene">
+  <div class="topbar">
+    <span class="dot"></span>
+    <span class="topbar-title">المساعد الصوتي</span>
+  </div>
+
+  <div class="avatar-wrap">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+
+    <canvas id="avatar-canvas"></canvas>
+  </div>
+
+  <div class="status" id="status">اضغط على الزرار وابدأ الكلام</div>
+
+  <div class="controls">
+    <button class="talk-btn" id="talkBtn">
+      <span id="talkBtnText">ابدأ الكلام</span>
+    </button>
+  </div>
+</div>
+
+<audio id="player" hidden></audio>
+
+<script type="module" src="/script.js"></script>
+</body>
+</html>

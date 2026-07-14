@@ -1,0 +1,157 @@
+:root {
+  --bg: #08090d;
+  --bg-vignette: #0f1119;
+  --ink: #eef0f6;
+  --muted: #7d8296;
+  --accent-a: #7c6cff;
+  --accent-b: #22d3ee;
+  --accent-listen: #35e6c4;
+  --accent-think: #f2b84b;
+  --danger: #ff5c72;
+  --pill-idle-bg: #f4f5f8;
+  --pill-idle-ink: #0c0d12;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Tajawal", "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* المشهد بياخد الشاشة كلها، والأفتار خلفية full-screen، وباقي
+   العناصر (العنوان/الحالة/الزرار) طافية فوقه بالـ position: absolute
+   بدل ما تاخد جزء صغير من المساحة. */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.topbar {
+  position: absolute;
+  top: 24px;
+  inset-inline-end: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .5px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+}
+.topbar .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-listen);
+  box-shadow: 0 0 8px var(--accent-listen);
+}
+
+/* أفتار البنت: full-screen خلف كل حاجة */
+.avatar-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 30%, var(--bg-vignette) 0%, var(--bg) 70%);
+}
+
+#avatar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: filter .5s ease;
+}
+
+.ring {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 108, 255, .35);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ring-1 { width: 260px; height: 260px; animation: ripple 3.2s ease-out infinite; }
+.ring-2 { width: 260px; height: 260px; animation: ripple 3.2s ease-out infinite; animation-delay: 1.05s; }
+.ring-3 { width: 260px; height: 260px; animation: ripple 3.2s ease-out infinite; animation-delay: 2.1s; }
+
+@keyframes ripple {
+  0%   { width: 220px; height: 220px; opacity: .5; }
+  100% { width: 520px; height: 520px; opacity: 0; }
+}
+
+.scene[data-state="listening"] .ring { border-color: rgba(53, 230, 196, .5); }
+.scene[data-state="listening"] #avatar-canvas { filter: drop-shadow(0 0 40px rgba(53, 230, 196, .45)); }
+
+.scene[data-state="thinking"] .ring { border-color: rgba(242, 184, 75, .45); }
+.scene[data-state="thinking"] #avatar-canvas { filter: drop-shadow(0 0 40px rgba(242, 184, 75, .4)); }
+
+.scene[data-state="speaking"] .ring { border-color: rgba(124, 108, 255, .5); }
+.scene[data-state="speaking"] #avatar-canvas { filter: drop-shadow(0 0 44px rgba(124, 108, 255, .45)); }
+
+.status {
+  position: absolute;
+  bottom: 128px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  min-height: 18px;
+  text-align: center;
+  width: 90%;
+  max-width: 480px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.7);
+}
+.scene[data-state="listening"] .status { color: var(--accent-listen); }
+.scene[data-state="thinking"] .status  { color: var(--accent-think); }
+.scene[data-state="speaking"] .status  { color: var(--accent-b); }
+
+.controls {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+}
+
+.talk-btn {
+  min-width: 190px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--pill-idle-bg);
+  color: var(--pill-idle-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,.45);
+}
+
+.talk-btn:hover { transform: translateY(-1px); }
+.talk-btn:active { transform: translateY(0); }
+.talk-btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+.scene[data-state="listening"] .talk-btn,
+.scene[data-state="thinking"] .talk-btn,
+.scene[data-state="speaking"] .talk-btn {
+  background: #1a1c26;
+  color: var(--ink);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.talk-btn.danger-hover:hover {
+  background: var(--danger);
+  color: #fff;
+}

@@ -1,0 +1,18 @@
+# لازم نمنع .env من دخول صورة الـ Docker خالص، عشان المفاتيح متتسربش
+# لو حد قدر يوصل للصورة. المفاتيح هتتحط في "Repository secrets" بتاعة
+# الـ Space بدل كده.
+.env
+
+.git
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ملفات الصوت المؤقتة لو حصلت أثناء تجربة محلية
+temp_part_*.mp3
+*.mp3
